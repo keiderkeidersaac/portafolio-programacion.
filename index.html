@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario web de clientes y solicitudes de crédito. Proyecto final de programación.">
+  <title>Portafolio Digital | Gestión de Clientes</title>
+  <style>
+    :root {
+      --navy: #16324f; --blue: #246b9e; --light: #f2f6fa;
+      --ink: #263445; --muted: #687789; --line: #d8e1e9;
+      --white: #fff; --green: #24734b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--light); line-height: 1.55; }
+    header { background: linear-gradient(120deg, var(--navy), var(--blue)); color: white; padding: 42px 20px; }
+    .wrap { width: min(1000px, 92%); margin: auto; }
+    header h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    header p { margin: 0; max-width: 720px; color: #e8f1f8; }
+    nav { background: white; border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 20px; padding: 14px 0; }
+    nav a { color: var(--navy); text-decoration: none; font-weight: 700; }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 28px 0 50px; }
+    section { background: white; padding: 26px; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 5px 18px #16324f0b; }
+    h2 { color: var(--navy); margin-top: 0; }
+    .intro { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .full { grid-column: 1 / -1; }
+    label { font-weight: 700; font-size: .94rem; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #bdcbd7; border-radius: 8px; font: inherit; color: var(--ink); background: white; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid #246b9e25; border-color: var(--blue); }
+    textarea { min-height: 95px; resize: vertical; }
+    small, .hint { color: var(--muted); font-size: .84rem; }
+    .check { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; }
+    .check input { width: auto; margin-top: 5px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    button { border: 0; border-radius: 8px; padding: 12px 18px; cursor: pointer; font-weight: 700; font-size: .95rem; }
+    .primary { color: white; background: var(--blue); }
+    .secondary { color: var(--navy); background: #e8eff5; }
+    button:hover { filter: brightness(.95); }
+    #mensaje { margin-top: 15px; font-weight: 700; }
+    #registros { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
+    th { color: var(--navy); background: #f4f7fa; }
+    .tag { display: inline-block; padding: 4px 9px; border-radius: 20px; background: #e9f3ed; color: var(--green); font-size: .82rem; font-weight: 700; }
+    footer { text-align: center; padding: 24px; color: var(--muted); }
+    @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } section { padding: 19px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Portafolio Digital de Programación</h1>
+      <p>Formulario interactivo para el registro de clientes y la recepción de solicitudes de crédito. Proyecto final de HTML5, CSS3 y JavaScript.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <div class="wrap">
+      <a href="#inicio">Inicio</a>
+      <a href="#formulario">Formulario</a>
+      <a href="#registros">Registros de prueba</a>
+      <a href="#proyecto">Proyecto</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="inicio">
+      <h2>Bienvenido</h2>
+      <p class="intro">Este espacio presenta una solución sencilla para automatizar la captura inicial de información de clientes. El formulario incorpora campos obligatorios, listas desplegables y validaciones para reducir errores al ingresar los datos.</p>
+      <span class="tag">HTML5 · CSS3 · JavaScript</span>
+    </section>
+
+    <section id="formulario">
+      <h2>Formulario de clientes y solicitudes de crédito</h2>
+      <p class="intro">Complete los datos solicitados. Los campos marcados con * son obligatorios.</p>
+      <form id="clienteForm">
+        <div class="grid">
+          <div class="field">
+            <label for="nombre">Nombre y apellido *</label>
+            <input id="nombre" name="nombre" type="text" minlength="3" maxlength="80" autocomplete="name" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+" title="Ingrese solamente letras y espacios.">
+          </div>
+          <div class="field">
+            <label for="documento">Cédula o documento *</label>
+            <input id="documento" name="documento" type="text" required minlength="5" maxlength="20" pattern="[A-Za-z0-9.-]+" title="Use letras, números, puntos o guiones.">
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico *</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono *</label>
+            <input id="telefono" name="telefono" type="tel" required pattern="[0-9+() -]{7,20}" title="Ingrese un teléfono válido de 7 a 20 caracteres.">
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha de nacimiento *</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="ocupacion">Ocupación *</label>
+            <select id="ocupacion" name="ocupacion" required>
+              <option value="">Seleccione una opción</option>
+              <option>Empleado(a)</option><option>Comerciante</option><option>Trabajador(a) independiente</option><option>Estudiante</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de solicitud *</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Seleccione una opción</option>
+              <option>Crédito personal</option><option>Crédito comercial</option><option>Crédito para vehículo</option><option>Crédito para vivienda</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="monto">Monto solicitado (USD) *</label>
+            <input id="monto" name="monto" type="number" min="100" max="1000000" step="0.01" placeholder="Ej. 2500.00" required>
+          </div>
+          <div class="field">
+            <label for="ingreso">Ingreso mensual aproximado (USD) *</label>
+            <input id="ingreso" name="ingreso" type="number" min="0" max="10000000" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="plazo">Plazo solicitado *</label>
+            <select id="plazo" name="plazo" required>
+              <option value="">Seleccione el plazo</option>
+              <option value="6 meses">6 meses</option><option value="12 meses">12 meses</option><option value="24 meses">24 meses</option><option value="36 meses">36 meses</option><option value="48 meses">48 meses</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="direccion">Dirección de residencia *</label>
+            <textarea id="direccion" name="direccion" minlength="8" maxlength="250" required></textarea>
+          </div>
+          <div class="field full">
+            <label for="observaciones">Observaciones (opcional)</label>
+            <textarea id="observaciones" name="observaciones" maxlength="500" placeholder="Agregue información adicional si es necesario."></textarea>
+          </div>
+          <div class="field full check">
+            <input id="autorizacion" name="autorizacion" type="checkbox" required>
+            <label for="autorizacion">Declaro que la información suministrada es correcta y autorizo su uso para esta demostración académica. *</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Registrar solicitud</button>
+          <button class="secondary" type="reset">Limpiar formulario</button>
+        </div>
+        <p id="mensaje" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="registros">
+      <h2>Registros de prueba</h2>
+      <p class="hint">Los datos se guardan únicamente en el almacenamiento local de este navegador para demostrar el funcionamiento. No se envían a un servidor ni constituyen una base de datos real.</p>
+      <div id="tablaRegistros"></div>
+      <div class="actions">
+        <button class="secondary" type="button" id="exportar">Descargar registros CSV</button>
+        <button class="secondary" type="button" id="borrar">Borrar registros de este navegador</button>
+      </div>
+    </section>
+
+    <section id="proyecto">
+      <h2>Descripción del proyecto</h2>
+      <p><strong>Objetivo:</strong> desarrollar un formulario web que facilite la captura organizada de datos de clientes y solicitudes de crédito.</p>
+      <p><strong>Tecnologías:</strong> HTML5 estructura el contenido y aplica validaciones; CSS3 define la presentación adaptable; JavaScript procesa el formulario, almacena registros de demostración y permite exportarlos a CSV.</p>
+      <p><strong>Base de datos:</strong> esta versión utiliza localStorage como demostración. Para trabajar con información real se requiere un backend, una base de datos segura, autenticación y medidas de protección de datos personales.</p>
+      <p><strong>Contenido del portafolio:</strong> agregar en el repositorio los ejercicios y códigos de la Unidad 1, documentación de la base de datos, capturas de funcionamiento y este proyecto final.</p>
+    </section>
+  </main>
+
+  <footer>Proyecto académico · Formulario Web de Captura y Portafolio Digital</footer>
+
+  <script>
+    const form = document.getElementById('clienteForm');
+    const mensaje = document.getElementById('mensaje');
+    const STORAGE_KEY = 'solicitudesCreditoDemo';
+
+    function obtenerRegistros() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function mostrarRegistros() {
+      const registros = obtenerRegistros();
+      const contenedor = document.getElementById('tablaRegistros');
+      if (!registros.length) {
+        contenedor.innerHTML = '<p class="hint">Todavía no hay registros de demostración.</p>';
+        return;
+      }
+      const filas = registros.map(r => `<tr><td>${escapar(r.nombre)}</td><td>${escapar(r.documento)}</td><td>${escapar(r.tipo)}</td><td>${Number(r.monto).toFixed(2)}</td><td>${escapar(r.plazo)}</td></tr>`).join('');
+      contenedor.innerHTML = `<table><thead><tr><th>Cliente</th><th>Documento</th><th>Solicitud</th><th>Monto (USD)</th><th>Plazo</th></tr></thead><tbody>${filas}</tbody></table>`;
+    }
+
+    function escapar(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const datos = Object.fromEntries(new FormData(form).entries());
+      if (Number(datos.monto) <= 0 || Number(datos.ingreso) < 0) {
+        mensaje.textContent = 'Verifique que los montos sean válidos.';
+        mensaje.style.color = '#a32929';
+        return;
+      }
+      const registros = obtenerRegistros();
+      registros.push({...datos, fechaRegistro: new Date().toISOString()});
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      form.reset();
+      mensaje.textContent = 'La solicitud se registró correctamente en este navegador.';
+      mensaje.style.color = '#24734b';
+      mostrarRegistros();
+    });
+
+    document.getElementById('exportar').addEventListener('click', () => {
+      const registros = obtenerRegistros();
+      if (!registros.length) { alert('No hay registros para exportar.'); return; }
+      const columnas = ['nombre','documento','correo','telefono','fecha','ocupacion','tipo','monto','ingreso','plazo','direccion','observaciones'];
+      const csv = [columnas.join(','), ...registros.map(r => columnas.map(k => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'registros_clientes.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('borrar').addEventListener('click', () => {
+      if (confirm('¿Desea borrar todos los registros guardados en este navegador?')) {
+        localStorage.removeItem(STORAGE_KEY); mostrarRegistros();
+        mensaje.textContent = 'Los registros locales fueron borrados.';
+        mensaje.style.color = '#24734b';
+      }
+    });
+
+    // Impide seleccionar una fecha de nacimiento futura.
+    document.getElementById('fecha').max = new Date().toISOString().split('T')[0];
+    mostrarRegistros();
+  </script>
+</body>
+</html>
